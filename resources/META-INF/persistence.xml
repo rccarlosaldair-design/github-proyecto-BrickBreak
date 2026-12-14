@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             version="3.1"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+                                 https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd">
+
+    <persistence-unit name="SQLitePU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <class>com.brickbreak.entity.Level</class>
+        <class>com.brickbreak.entity.Score</class>
+
+        <properties>
+            <!-- Controlador JDBC de SQLite -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.sqlite.JDBC"/>
+
+            <!-- Ruta del archivo de la base de datos -->
+            <property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:sqlite:./datos/brickbreak.db"/>
+
+            <!-- Usuario y contraseña vacíos en SQLite -->
+            <property name="jakarta.persistence.jdbc.user" value=""/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+
+            <!-- Dialecto de Hibernate para SQLite -->
+            <property name="hibernate.dialect" value="org.hibernate.community.dialect.SQLiteDialect"/>
+
+            <!-- Mostrar SQL generado en la consola -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+
+            <!-- Crear o actualizar tablas sin borrar datos previos -->
+            <property name="jakarta.persistence.schema-generation.database.action"
+                      value="update"/>
+        </properties>
+    </persistence-unit>
+</persistence>
